@@ -1,0 +1,194 @@
+﻿kpis:
+- id: total_revenue
+  name: Total Revenue
+  category: Financial
+  calculation: sum
+  column: Revenue
+  format: currency
+  target: 750000
+  direction: higher_is_better
+  commentary_template: 'Revenue reached {value} this period, {delta_pct} versus the
+    prior period. {status_commentary}
+
+    '
+  enabled: true
+- id: avg_order_value
+  name: Average Order Value
+  category: Financial
+  calculation: mean
+  column: OrderTotal
+  format: currency
+  decimals: 2
+  target: 1500
+  direction: higher_is_better
+  commentary_template: 'Average order value was {value}, {delta_pct} vs prior. {status_commentary}
+
+    '
+  enabled: true
+- id: total_orders
+  name: Total Orders
+  category: Financial
+  calculation: count_distinct
+  column: Invoice
+  filter:
+    is_cancellation: false
+  format: number
+  target: 1500
+  direction: higher_is_better
+  commentary_template: '{value} orders were processed, {delta_pct} vs prior period.
+    {status_commentary}
+
+    '
+  enabled: true
+- id: cancellation_rate
+  name: Cancellation Rate
+  category: Financial
+  calculation: ratio
+  column: cancellation_count
+  denominator: total_invoice_count
+  format: percent
+  decimals: 1
+  target: 0.1
+  direction: lower_is_better
+  commentary_template: 'Cancellation rate was {value}, {delta_pct} vs prior. {status_commentary}
+
+    '
+  enabled: true
+- id: revenue_per_customer
+  name: Revenue per Customer
+  category: Financial
+  calculation: ratio
+  column: total_revenue
+  denominator: unique_customers
+  format: currency
+  decimals: 2
+  target: 120
+  direction: higher_is_better
+  commentary_template: 'Revenue per customer was {value}, {delta_pct} vs prior. {status_commentary}
+
+    '
+  enabled: true
+- id: unique_customers
+  name: Unique Customers
+  category: Customer
+  calculation: count_distinct
+  column: Customer ID
+  format: number
+  target: 4000
+  direction: higher_is_better
+  commentary_template: '{value} unique customers transacted, {delta_pct} vs prior
+    period. {status_commentary}
+
+    '
+  enabled: true
+- id: orders_per_customer
+  name: Orders per Customer
+  category: Customer
+  calculation: ratio
+  column: total_orders
+  denominator: unique_customers
+  format: decimal
+  decimals: 2
+  target: 3.5
+  direction: higher_is_better
+  commentary_template: 'Customers averaged {value} orders each, {delta_pct} vs prior.
+    {status_commentary}
+
+    '
+  enabled: true
+- id: new_customer_count
+  name: New Customers
+  category: Customer
+  calculation: custom
+  custom_id: new_customers
+  format: number
+  target: 800
+  direction: higher_is_better
+  commentary_template: '{value} new customers acquired, {delta_pct} vs prior period.
+    {status_commentary}
+
+    '
+  enabled: true
+- id: unique_products_sold
+  name: Unique Products Sold
+  category: Product
+  calculation: count_distinct
+  column: StockCode
+  format: number
+  target: 3000
+  direction: higher_is_better
+  commentary_template: '{value} distinct products were sold, {delta_pct} vs prior.
+
+    '
+  enabled: true
+- id: total_units_sold
+  name: Total Units Sold
+  category: Product
+  calculation: sum
+  column: Quantity
+  filter:
+    is_cancellation: false
+  format: number
+  target: 500000
+  direction: higher_is_better
+  commentary_template: '{value} total units sold, {delta_pct} vs prior period. {status_commentary}
+
+    '
+  enabled: true
+- id: avg_unit_price
+  name: Average Unit Price
+  category: Product
+  calculation: mean
+  column: Price
+  format: currency
+  decimals: 2
+  target: 4.5
+  direction: higher_is_better
+  commentary_template: 'Average unit price was {value}, {delta_pct} vs prior.
+
+    '
+  enabled: true
+- id: countries_served
+  name: Countries Served
+  category: Operational
+  calculation: count_distinct
+  column: Country
+  format: number
+  target: 35
+  direction: higher_is_better
+  commentary_template: 'Products shipped to {value} countries, {delta_pct} vs prior.
+
+    '
+  enabled: true
+- id: items_per_order
+  name: Items per Order
+  category: Operational
+  calculation: ratio
+  column: total_quantity
+  denominator: total_orders
+  format: decimal
+  decimals: 1
+  target: 20
+  direction: higher_is_better
+  commentary_template: 'Average basket size was {value} items per order, {delta_pct}
+    vs prior. {status_commentary}
+
+    '
+  enabled: true
+- id: Test_Ad
+  name: Test Ad
+  category: Financial
+  calculation: sum
+  column: Revenue
+  format: currency
+  target: 1
+  direction: higher_is_better
+  enabled: false
+commentary:
+  positive_threshold: 0.05
+  negative_threshold: -0.05
+  target_met_text: Target of {target} was achieved.
+  target_missed_text: Below target of {target} — gap of {gap}.
+  improving_text: Trending positively.
+  declining_text: Requires attention.
+  stable_text: Stable within expected range.

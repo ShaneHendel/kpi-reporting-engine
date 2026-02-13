@@ -1,0 +1,20 @@
+# Data files (download from Kaggle)
+data/*.csv
+data/*.xlsx
+data/*.xls
+
+# Exports
+exports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
